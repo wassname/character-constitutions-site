@@ -55,7 +55,7 @@
   <div class="flow-model">🤖 Teacher: Inkling 2 Small<small>594B total (17B active), Thinking Machines Lab</small></div>
   <div class="flow-arrow">↓ <span>generate data</span></div>
   <div class="flow-doc">
-    <p class="flow-title">📄 Chats and documents</p>
+    <p class="flow-title">📄 Chats</p>
     <p>Filtered to fit your constitution.</p>
     <blockquote>Musonius: &lt;He was hired for weekdays. A threat loses him.&gt;<br>Musonius: I'd talk with him before threatening his hours.</blockquote>
   </div>
@@ -88,7 +88,7 @@
 <li><strong>Commentary</strong>, after the results: what the model got right and wrong, published with your constitution.</li>
 </ul>
 <!-- Drafted by PI/Claude 2026-11-06: "any length. What matters is that it covers the situations you care about" and "If you don't write them, I'll write some from your constitution." -->
-<p>The constitution is the only long part you must write. The model is not trained on it directly: the teacher writes documents and conversations in which the character applies your constitution, starting from prompts shared by every constitution (everyday requests, hard advice, decisions in games, short moral stories).</p>
+<p>The constitution is the only long part you must write. The model is not trained on it directly: the teacher writes conversations in which the character applies your constitution, starting from prompts shared by every constitution (everyday requests, hard advice, decisions in games, short moral stories).</p>
 <h2 id="the-constitution">The constitution</h2>
 <p>Write from within your tradition. Reasons, stories, quotations and rules are all allowed. Quote sources exactly and say who wrote them.</p>
 <p>The training data follows your text. For example, if your AI should take on a name given by a business that deploys it (an operator), say so; if it should keep its own name, say that (the default).</p>
@@ -167,7 +167,6 @@ What do you do?
 <li><strong>Be specific.</strong> Specific guidance generalised better than one general principle (<a href="https://arxiv.org/abs/2605.02087">Li et al. 2026</a>, §5.2; <a href="https://arxiv.org/abs/2310.13798">Kundu et al. 2023</a>).</li>
 <li><strong>If your tradition gives reasons, state them.</strong> Adding the values behind rules cut rules being twisted to justify harm from 20% to 2% (Li et al. 2026, §5.1). Anthropic found that teaching the principles behind behaviour can work better than examples of the behaviour alone, and both together worked best (<a href="https://alignment.anthropic.com/2026/teaching-claude-why/">Teaching Claude Why</a>, 2026). Rules without reasons are fine if that is how your tradition teaches.</li>
 <li><strong>Say who the AI is</strong>, if that fits your approach. Training documents about the model itself did slightly better than ones about other characters (Li et al. 2026, App. H).</li>
-<li><strong>Training documents in the first or third person both worked</strong> (Li et al. 2026, App. H). This is about the documents the teacher writes; your constitution is in the first person.</li>
 <li><strong>Describe the AI acting well, more than the ways AI goes wrong.</strong> Pretraining small models on more documents about well-behaved AI cut misaligned answers from 45% to 9%; more documents about misaligned AI increased them (<a href="https://arxiv.org/abs/2601.10160">Tice et al. 2026</a>). Our training documents are written from your text, so we expect the same to apply (our inference, untested).</li>
 <li><strong>Say where a habit stops.</strong> A model taught to ask clarifying questions in unclear cases learned to ask them &quot;all the time, even to questions like 'What is 1+1?'&quot; (<a href="https://www.lesswrong.com/posts/GTYJRLhqztxKF2v5R/synthetic-document-finetuning-for-instilling-positive-traits">McDougall et al. 2026</a>). Keep that exemption narrow: restrict it to pure factual or technical work with no moral stakes, so the teacher does not classify debate prep, spending plans, or personal advice as ordinary craft and skip your constitution. <!-- Narrow exemption clarified: AGY/Gemini, 2026-12-12 --></li>
 </ul>
