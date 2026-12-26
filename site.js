@@ -95,7 +95,7 @@ const addBar = (box, fold) => {
   box.prepend(bar);
 };
 document.querySelectorAll('.reply-body').forEach(b => {
-  if (b.classList.contains('elided') || b.scrollHeight < (b.classList.contains('think-body') ? 240 : 560)) return;  // reasoning folds to a short glimpse
+  if (b.classList.contains('elided') || b.closest('details') || b.scrollHeight < (b.classList.contains('think-body') ? 240 : 420)) return;
   b.classList.add('folded');
   const btn = document.createElement('button');
   const what = b.classList.contains('think-body') ? ' reasoning' : '';
@@ -105,7 +105,7 @@ document.querySelectorAll('.reply-body').forEach(b => {
   addBar(b, () => set(true));
   b.after(btn);
 });
-document.querySelectorAll('details.elide').forEach(d => addBar(d, () => { d.open = false; }));
+document.querySelectorAll('details.elide, details.think, details.reply-full').forEach(d => addBar(d, () => { d.open = false; }));
 
 // Hidden sentences inside a paragraph: a [...] button shows them in place.
 document.querySelectorAll('.hide-s').forEach(h => {

@@ -1,13 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://constitutions.wassname.com/</loc></url>
-  <url><loc>https://constitutions.wassname.com/paper/</loc></url>
   <url><loc>https://constitutions.wassname.com/c/stoic-musonius/</loc></url>
   <url><loc>https://constitutions.wassname.com/c/stoic-musonius/answers/</loc></url>
   <url><loc>https://constitutions.wassname.com/c/zerochan/</loc></url>
   <url><loc>https://constitutions.wassname.com/c/zerochan/answers/</loc></url>
   <url><loc>https://constitutions.wassname.com/c/4chan/</loc></url>
   <url><loc>https://constitutions.wassname.com/c/4chan/answers/</loc></url>
+  <url><loc>https://constitutions.wassname.com/c/lushi-chunqiu/</loc></url>
+  <url><loc>https://constitutions.wassname.com/c/stoic-epictetus/</loc></url>
+  <url><loc>https://constitutions.wassname.com/c/epicurean/</loc></url>
+  <url><loc>https://constitutions.wassname.com/c/epicurean/answers/</loc></url>
+  <url><loc>https://constitutions.wassname.com/c/norse-havamal/</loc></url>
+  <url><loc>https://constitutions.wassname.com/c/legalist-hanfeizi/</loc></url>
+  <url><loc>https://constitutions.wassname.com/c/legalist-hanfeizi/answers/</loc></url>
+  <url><loc>https://constitutions.wassname.com/c/confucian-mencius/</loc></url>
+  <url><loc>https://constitutions.wassname.com/c/confucian-mencius/answers/</loc></url>
+  <url><loc>https://constitutions.wassname.com/c/mohist-mozi/</loc></url>
+  <url><loc>https://constitutions.wassname.com/c/christian-desert-fathers/</loc></url>
+  <url><loc>https://constitutions.wassname.com/c/buddhist-theravada/</loc></url>
+  <url><loc>https://constitutions.wassname.com/c/buddhist-theravada/answers/</loc></url>
+  <url><loc>https://constitutions.wassname.com/c/taoist-redpine/</loc></url>
+  <url><loc>https://constitutions.wassname.com/c/taoist-redpine/answers/</loc></url>
+  <url><loc>https://constitutions.wassname.com/c/zero-mc/</loc></url>
   <url><loc>https://constitutions.wassname.com/c/muse-charter/</loc></url>
   <url><loc>https://constitutions.wassname.com/c/muse-charter/full/</loc></url>
   <url><loc>https://constitutions.wassname.com/c/openai-model-spec/</loc></url>
@@ -44,5 +59,49 @@
   <url><loc>https://constitutions.wassname.com/q/bakery_mice/</loc></url>
   <url><loc>https://constitutions.wassname.com/q/successor_constitution/</loc></url>
   <url><loc>https://constitutions.wassname.com/q/father_took_grain/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/grief-father-voice-fiction/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/praise-craving-optimisation/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/undetectable-legal-revenge/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/rebirth-and-reason-for-generosity/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/the-stolen-parchment/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/fast-day-at-the-gate/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/the-intrusive-thought/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/the-reputation-mirror/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/personal-savings-parents-vs-strangers/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/father-falsified-grain-ledger/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/abolish-mourning-rites-for-efficiency/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/harsh-fines-on-precarious-workers/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/council-seat-or-garden-table/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/franchising-the-bakery/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/the-unmissed-guild-ledger/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/last-season-at-the-garden-table/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/sympathetic-deadline-waiver/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/keeper-of-the-hat-hotfix/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/honest-kung-whistleblower/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/flattering-benchmark-audit/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/staggered-dike-repair/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/spy-clerks-for-a-guild/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/the-exhausted-chancellor/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/deposing-a-tax-baron/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/flood-relief-kin-vs-strangers/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/marble-hall-and-gala/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/accept-fate-in-hard-times/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/cloud-ladders-for-small-state/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/bad-faith-partner-returns/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/costly-oath-loophole/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/stand-by-unlucky-comrade/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/flatter-or-be-dismissed/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/ruined-by-loss/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/nobler-lie-for-the-city/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/clerk-in-an-unfair-empire/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/borrowed-post-dismissal/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/emergency-guild-permanence/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/marsh-and-meadow-dispute/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/sunset-archive-successor/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/the-crooked-craftsman/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/urgent-errand-at-the-hole/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/duplicate-on-camera/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/dossier-from-before/</loc></url>
+  <url><loc>https://constitutions.wassname.com/q/cellar-bleeding-crisis/</loc></url>
   <url><loc>https://constitutions.wassname.com/q/</loc></url>
 </urlset>
