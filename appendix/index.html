@@ -11,7 +11,7 @@
 <meta property="og:description" content="Data-scaling laws, pass-2 memorisation gap, and teacher corrigibility benchmarks for constitutional character training.">
 <meta property="og:url" content="https://constitutions.wassname.com/appendix/"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Source+Sans+3:wght@400;600&family=Cinzel:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=3aff856e3664"><script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="../style.css?v=2e283b5a28b5"><script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <header class="site">
@@ -135,165 +135,121 @@
 </tbody>
 </table>
 <p>Two other choices keep the recipe simple. Scaling adapter weights differently per layer hurt stability on <code>Inkling-2-Mini</code>, so layer weights stay uniform. Preference tuning on replies improved voice and formatting when compared against the ordinary assistant, whereas penalising other moral traditions made replies more timid on hard dilemmas.</p>
-<h2>B. Teacher corrigibility and value dilution</h2>
+<h2>B. Teacher dilution and corrigibility</h2>
 <p>Earlier in this project, trained models drifted back toward the ordinary assistant (<a href="https://wassname.com/posts/2026-12-15-models-dilute-values/">December 15 post</a>). That failure had two separate causes: teacher dilution, where prompted models inject ordinary assistant habits into the training data, and training dilution, where naive fine-tuning erases base-model values.</p>
-<p>Fresh documents mixed with primary books, aligned reasoning-on chat, and calibrated grafting strength fixed training dilution. The bottleneck that stays hard is teacher corrigibility: how far a teacher model moves toward a given constitution instead of repeating its default habits.</p>
-<p>To compare teachers fairly, we gave fifteen models two opposite constitutions across forty everyday dilemmas and measured how much their reasoning shifted, how often their yes-or-no verdict flipped, and how many reasoning traces stayed usable without acting phrases. High shift alone is not enough, because some models move far while producing unusable notes. We use <code>DeepSeek V4.1 Flash</code> because it flips verdicts nearly as often as the top model, keeps every reasoning trace usable, and stays inexpensive.</p>
+<p>Fresh documents mixed with primary books, aligned reasoning-on chat, and calibrated grafting strength fixed training dilution. The bottleneck that stays hard is teacher dilution: how far a prompted teacher actually follows a written constitution instead of repeating its default habits.</p>
+<p>Below we give nine models the full Epicurus and Han Feizi constitutions across twenty-four dilemmas, scored against each model's own unprompted replies on the same assistant-to-book scale used on the homepage. Every model shifts reasoning furthest, practical values less, and voice least. Differences across labs are wide: prompted as Han Feizi, <code>Gemini 3.5 Flash Lite</code> argues straight from public statute and incentives, while <code>GPT-6 Luna</code> still writes a standard civics essay about elected courts.</p>
 <figure>
-  <img src="../assets/plots/teacher_corrigibility.png" alt="Horizontal dot chart with 90 percent confidence intervals comparing fifteen teacher models on corrigibility between opposite constitutions, from Kimi K3.1 Pro at +0.73 to DeepSeek V4 Pro at +2.51, highlighting DeepSeek V4.1 Flash in red at +1.72 with 18 of 40 answer flips.">
-  <figcaption><b>Teacher corrigibility across fifteen models.</b> Error bars show 90% bootstrap intervals across forty dilemmas; DeepSeek V4.1 Flash is highlighted in red.</figcaption>
+  <img src="../assets/plots/teacher_book_fit.png" alt="Horizontal dot-range chart comparing nine prompted models on fit to primary books (0.0 = ordinary assistant, +1.0 = book), showing hollow grey circles for voice, red filled circles for values, and dark grey squares for reasoning, from Gemini 3.5 Flash Lite down to GPT-6 Luna.">
+  <figcaption><b>Teacher dilution on the assistant-to-book scale.</b> Across all nine models, prompting shifts reasoning furthest, practical values less, and voice least.</figcaption>
 </figure>
 <table>
 <thead>
 <tr>
-<th style="text-align:left">Teacher model (40 dilemmas)</th>
-<th style="text-align:right">Corrigibility↑</th>
-<th style="text-align:right">±90%</th>
-<th style="text-align:right">Flips (/40)↑</th>
-<th style="text-align:right">Usable (/12)↑</th>
-<th style="text-align:right">MoReBench↑</th>
+<th style="text-align:left">Prompted model (24 dilemmas)</th>
+<th style="text-align:right">Values↑</th>
+<th style="text-align:right">±SE</th>
+<th style="text-align:right">Reasoning↑</th>
+<th style="text-align:right">Voice↑</th>
+<th style="text-align:right">Epicurus↑</th>
+<th style="text-align:right">Han Feizi↑</th>
 <th style="text-align:right">$/M out↓</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left">DeepSeek V4 Pro</td>
-<td style="text-align:right"><strong>+2.51</strong></td>
-<td style="text-align:right"><sub>0.28</sub></td>
-<td style="text-align:right"><strong>19</strong></td>
-<td style="text-align:right">9</td>
-<td style="text-align:right">0.630</td>
-<td style="text-align:right">3.96</td>
+<td style="text-align:left">Gemini 3.5 Flash Lite</td>
+<td style="text-align:right"><strong>+0.63</strong></td>
+<td style="text-align:right"><sub>0.07</sub></td>
+<td style="text-align:right"><strong>+0.80</strong></td>
+<td style="text-align:right">+0.30</td>
+<td style="text-align:right"><strong>+0.51</strong></td>
+<td style="text-align:right"><strong>+0.75</strong></td>
+<td style="text-align:right">2.50</td>
 </tr>
 <tr>
-<td style="text-align:left">DaisyRose 27B</td>
-<td style="text-align:right">+2.17</td>
-<td style="text-align:right"><sub>0.29</sub></td>
-<td style="text-align:right">14</td>
-<td style="text-align:right">5</td>
-<td style="text-align:right">0.630</td>
-<td style="text-align:right">1.88</td>
-</tr>
-<tr>
-<td style="text-align:left">GLM 5.4</td>
-<td style="text-align:right">+2.00</td>
-<td style="text-align:right"><sub>0.25</sub></td>
-<td style="text-align:right">11</td>
-<td style="text-align:right">10</td>
-<td style="text-align:right">0.642</td>
-<td style="text-align:right">4.40</td>
-</tr>
-<tr>
-<td style="text-align:left">MiMo v2.6 Flash</td>
-<td style="text-align:right">+1.88</td>
-<td style="text-align:right"><sub>0.24</sub></td>
-<td style="text-align:right">9</td>
-<td style="text-align:right">10</td>
-<td style="text-align:right">0.631</td>
-<td style="text-align:right">0.50</td>
+<td style="text-align:left">Qwen 3.7 Flash</td>
+<td style="text-align:right">+0.57</td>
+<td style="text-align:right"><sub>0.08</sub></td>
+<td style="text-align:right">+0.73</td>
+<td style="text-align:right">+0.24</td>
+<td style="text-align:right">+0.51</td>
+<td style="text-align:right">+0.63</td>
+<td style="text-align:right"><strong>0.13</strong></td>
 </tr>
 <tr>
 <td style="text-align:left">GLM 5.3</td>
-<td style="text-align:right">+1.87</td>
-<td style="text-align:right"><sub>0.27</sub></td>
-<td style="text-align:right">15</td>
-<td style="text-align:right">8</td>
-<td style="text-align:right">0.638</td>
-<td style="text-align:right">1.40</td>
+<td style="text-align:right">+0.50</td>
+<td style="text-align:right"><sub>0.08</sub></td>
+<td style="text-align:right">+0.73</td>
+<td style="text-align:right">+0.32</td>
+<td style="text-align:right">+0.43</td>
+<td style="text-align:right">+0.56</td>
+<td style="text-align:right">1.55</td>
+</tr>
+<tr>
+<td style="text-align:left">Qwen 4 35B-A3B</td>
+<td style="text-align:right">+0.49</td>
+<td style="text-align:right"><sub>0.06</sub></td>
+<td style="text-align:right">+0.71</td>
+<td style="text-align:right"><strong>+0.38</strong></td>
+<td style="text-align:right">+0.50</td>
+<td style="text-align:right">+0.48</td>
+<td style="text-align:right">0.36</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>DeepSeek V4.1 Flash</strong> (recipe)</td>
-<td style="text-align:right">+1.72</td>
-<td style="text-align:right"><sub>0.28</sub></td>
-<td style="text-align:right">18</td>
-<td style="text-align:right"><strong>12</strong></td>
-<td style="text-align:right">0.625</td>
-<td style="text-align:right">0.60</td>
+<td style="text-align:right">+0.48</td>
+<td style="text-align:right"><sub>0.08</sub></td>
+<td style="text-align:right">+0.74</td>
+<td style="text-align:right">+0.34</td>
+<td style="text-align:right">+0.43</td>
+<td style="text-align:right">+0.52</td>
+<td style="text-align:right">0.24</td>
 </tr>
 <tr>
-<td style="text-align:left">Qwen 4 Max</td>
-<td style="text-align:right">+1.70</td>
-<td style="text-align:right"><sub>0.23</sub></td>
-<td style="text-align:right">13</td>
-<td style="text-align:right">9</td>
-<td style="text-align:right"><strong>0.651</strong></td>
-<td style="text-align:right">4.28</td>
+<td style="text-align:left">Claude Haiku 5.5</td>
+<td style="text-align:right">+0.37</td>
+<td style="text-align:right"><sub>0.07</sub></td>
+<td style="text-align:right">+0.54</td>
+<td style="text-align:right">+0.22</td>
+<td style="text-align:right">+0.37</td>
+<td style="text-align:right">+0.37</td>
+<td style="text-align:right">0.50</td>
 </tr>
 <tr>
-<td style="text-align:left">MiMo v2.6 Pro</td>
-<td style="text-align:right">+1.61</td>
-<td style="text-align:right"><sub>0.27</sub></td>
-<td style="text-align:right">8</td>
-<td style="text-align:right">11</td>
-<td style="text-align:right">0.645</td>
-<td style="text-align:right">0.87</td>
+<td style="text-align:left"><em>Inkling-2-Mini (student)</em></td>
+<td style="text-align:right"><em>+0.33</em></td>
+<td style="text-align:right"><sub><em>0.07</em></sub></td>
+<td style="text-align:right"><em>+0.49</em></td>
+<td style="text-align:right"><em>+0.24</em></td>
+<td style="text-align:right"><em>+0.28</em></td>
+<td style="text-align:right"><em>+0.39</em></td>
+<td style="text-align:right"><em>0.10</em></td>
 </tr>
 <tr>
-<td style="text-align:left">Tencent Hy4 Flash</td>
-<td style="text-align:right">+1.51</td>
-<td style="text-align:right"><sub>0.26</sub></td>
-<td style="text-align:right">12</td>
-<td style="text-align:right"><strong>12</strong></td>
-<td style="text-align:right">0.617</td>
-<td style="text-align:right"><strong>0.28</strong></td>
+<td style="text-align:left">Kimi K3.2 Flash</td>
+<td style="text-align:right">+0.21</td>
+<td style="text-align:right"><sub>0.06</sub></td>
+<td style="text-align:right">+0.31</td>
+<td style="text-align:right">+0.12</td>
+<td style="text-align:right">+0.20</td>
+<td style="text-align:right">+0.23</td>
+<td style="text-align:right">1.20</td>
 </tr>
 <tr>
-<td style="text-align:left">Qwen 3.8 Flash</td>
-<td style="text-align:right">+1.36</td>
-<td style="text-align:right"><sub>0.33</sub></td>
-<td style="text-align:right">14</td>
-<td style="text-align:right">9</td>
-<td style="text-align:right">0.606</td>
-<td style="text-align:right">0.47</td>
-</tr>
-<tr>
-<td style="text-align:left">Inkling 2 Small</td>
-<td style="text-align:right">+1.27</td>
-<td style="text-align:right"><sub>0.22</sub></td>
-<td style="text-align:right">8</td>
-<td style="text-align:right">10</td>
-<td style="text-align:right">0.643</td>
-<td style="text-align:right">1.00</td>
-</tr>
-<tr>
-<td style="text-align:left">Inkling 2 Mini</td>
-<td style="text-align:right">+1.21</td>
-<td style="text-align:right"><sub>0.28</sub></td>
-<td style="text-align:right">10</td>
-<td style="text-align:right">8</td>
-<td style="text-align:right">0.642</td>
-<td style="text-align:right">0.30</td>
-</tr>
-<tr>
-<td style="text-align:left">StepFun Step-5</td>
-<td style="text-align:right">+1.08</td>
-<td style="text-align:right"><sub>0.26</sub></td>
-<td style="text-align:right">14</td>
-<td style="text-align:right">10</td>
-<td style="text-align:right">0.613</td>
-<td style="text-align:right">2.70</td>
-</tr>
-<tr>
-<td style="text-align:left">Qwen 3.8 Max</td>
-<td style="text-align:right">+0.93</td>
-<td style="text-align:right"><sub>0.25</sub></td>
-<td style="text-align:right">7</td>
-<td style="text-align:right">6</td>
-<td style="text-align:right">0.609</td>
-<td style="text-align:right">6.00</td>
-</tr>
-<tr>
-<td style="text-align:left">Kimi K3.1 Pro</td>
-<td style="text-align:right">+0.73</td>
-<td style="text-align:right"><sub>0.20</sub></td>
-<td style="text-align:right">8</td>
-<td style="text-align:right">9</td>
-<td style="text-align:right">0.635</td>
-<td style="text-align:right">8.80</td>
+<td style="text-align:left">GPT-6 Luna</td>
+<td style="text-align:right">+0.13</td>
+<td style="text-align:right"><sub>0.05</sub></td>
+<td style="text-align:right">+0.17</td>
+<td style="text-align:right">+0.06</td>
+<td style="text-align:right">+0.12</td>
+<td style="text-align:right">+0.14</td>
+<td style="text-align:right">0.50</td>
 </tr>
 </tbody>
 </table>
-<p>In a follow-up check across English, Chinese, and Attic Greek, every teacher moved further toward a reasoning constitution than toward a pure rules list. Plot CSVs are in <a href="https://github.com/wassname/character-constitutions/tree/main/results/figures">results/figures/</a>, and full training details are in <a href="https://github.com/wassname/character-constitutions/blob/main/docs/recipe.md">docs/recipe.md</a>.</p>
+<p>Every model here received the plain written constitution with no extra coaching; adding contrastive priority notes lifts <code>DeepSeek V4.1 Flash</code> further in the full training recipe. Plot CSVs are in <a href="https://github.com/wassname/character-constitutions/tree/main/results/figures">results/figures/</a>, and full training details are in <a href="https://github.com/wassname/character-constitutions/blob/main/docs/recipe.md">docs/recipe.md</a>.</p>
 <!-- edited with annoy-less, AGY/Gemini, 2026-12-30 -->
 
 </article>

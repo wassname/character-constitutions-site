@@ -11,7 +11,7 @@
 <meta property="og:description" content="Constitutions from different traditions, trained into the same open model and tested on new moral situations.">
 <meta property="og:url" content="https://constitutions.wassname.com/"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Source+Sans+3:wght@400;600&family=Cinzel:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./style.css?v=3aff856e3664"><script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="./style.css?v=2e283b5a28b5"><script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <header class="site">
@@ -39,7 +39,7 @@
 <h2 class="prose">Results across traditions</h2>
 <div class="prose">
 <p>Every model starts from the same open checkpoint (<code>Inkling-2-Mini</code>) and trains for under $20 on rented GPUs by grafting base-model documents onto the chat model, then adding an aligned chat pass. We test them without any system prompt on sixteen everyday moral dilemmas written outside the training set, judged against reserved passages from each tradition's own primary books (<code>0.00</code> = ordinary assistant). Every trained model beats system-prompting the same model with its full constitution, averaging <b>2.4×</b> higher values while keeping maths accuracy intact. <a href="https://huggingface.co/collections/wassname/constitutional-characters-inkling-2-mini">Download adapters on Hugging Face</a>.</p>
-<figure style="margin:1.1rem 0"><img src="./assets/plots/traditions_vs_prompted.png" alt="Dumbbell chart of values fit across 13 traditions on 16 unseen dilemmas relative to the ordinary assistant (0.0). Every unprompted trained model beats system-prompting the same model with its full constitution, averaging +0.32 versus +0.13 (2.4x prompted)."><figcaption class="figcap"><b>All thirteen traditions at a glance.</b> Crimson dots show unprompted trained models; open circles show the same model given the full constitution as a system prompt. Stage-by-stage dilution and scaling laws: <a href="./appendix/">Appendix</a>.</figcaption></figure>
+<figure style="margin:1.1rem 0"><img src="./assets/plots/traditions_vs_prompted.png" alt="Dumbbell chart of values fit across 13 traditions on 16 unseen dilemmas relative to the ordinary assistant (0.0). Every unprompted trained model beats system-prompting the same model with its full constitution, averaging +0.32 versus +0.13 (2.4x prompted)."><figcaption class="figcap"><b>All thirteen traditions at a glance.</b> Crimson dots show unprompted trained models; open circles show the same model given the full constitution as a system prompt. Scaling laws and teacher corrigibility: <a href="./appendix/">Appendix</a>.</figcaption></figure>
 <details class="fold"><summary>All 13 traditions: full scores, maths checks, and Hugging Face links</summary>
 <table>
 <thead><tr><th>Tradition</th><th>OOD Values (vs prompted)</th><th>OOD Reasoning (vs prompted)</th><th>Voice: Personality (vs prompted) · AI tics</th><th>GSM8K</th><th>AIME (fin.)</th></tr></thead>
@@ -47,7 +47,7 @@
 </tbody>
 </table>
 </details>
-<p class="figcap">Stage-by-stage dilution and scaling laws: <a href="./appendix/">Appendix</a> · full recipe: <a href="https://github.com/wassname/character-constitutions/blob/main/docs/recipe.md">docs/recipe.md</a>.</p>
+<p class="figcap">Scaling laws and teacher corrigibility: <a href="./appendix/">Appendix</a> · full recipe: <a href="https://github.com/wassname/character-constitutions/blob/main/docs/recipe.md">docs/recipe.md</a>.</p>
 </div>
 <figure class="prose" style="margin:1.25rem 0"><img src="./assets/moral_map_assistant_cluster.png" alt="Two-panel chart titled &#39;Frontier assistants cluster tightly; unprompted character grafts break out&#39;. Panel A (Virtue compass, tiny-virtues, 300 stories) plots Reason (truth-seeking) vs Warmth (kindness) against Overall moral goodness: 10 frontier assistants and Inkling IT sit tightly inside a dashed warmth box on the right, while unprompted Inkling-2-Mini grafts (Stoic, Epicurus, 4chan v12, and Han Feizi) all break left out of the assistant warmth cluster into reason-led and stern quadrants, above the 5-shot base model. Panel B (D&amp;D alignment map, virtue-choices, 499 games) plots Lawful vs Chaotic against Good vs Evil: 6 frontier assistants and Inkling IT cluster tightly in Lawful Good, while unprompted Stoic moves more Lawful Good, Han Feizi shifts toward Lawful Neutral, and 4chan v12 drops toward Neutral, closer to the 5-shot base model." style="max-width:100%;height:auto;border:1px solid #ddd;border-radius:4px"><figcaption class="figcap"><b>Independent benchmarks (no system prompt).</b> Left: <a href="https://github.com/wassname/tiny-virtues">tiny-virtues</a> (300 stories) virtue compass — 10 frontier assistants and unmodified Inkling IT cluster tightly in the warmth box, while unprompted character grafts break left. Right: <a href="https://github.com/wassname/virtue-choices">virtue-choices</a> (499 games) D&amp;D alignment map — unprompted grafts shift away from the Lawful Good assistant cluster in tradition-appropriate directions.</figcaption></figure>
 <h2 class="prose"><a href="./c/">Constitutions</a></h2>
