@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Appendix: Value Dilution &amp; Scaling Laws</title>
-<meta name="description" content="Stage-by-stage value dilution and data-scaling laws for Base-to-Instruct constitutional grafting on Inkling-2-Mini.">
+<title>Appendix: Scaling Laws &amp; Value Dilution</title>
+<meta name="description" content="Data-scaling laws, pass-2 memorisation gap, and value-dilution fix for Base-to-Instruct constitutional grafting on Inkling-2-Mini.">
 <link rel="canonical" href="https://constitutions.wassname.com/appendix/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Appendix: Value Dilution &amp; Scaling Laws">
-<meta property="og:description" content="Stage-by-stage value dilution and data-scaling laws for Base-to-Instruct constitutional grafting on Inkling-2-Mini.">
+<meta property="og:title" content="Appendix: Scaling Laws &amp; Value Dilution">
+<meta property="og:description" content="Data-scaling laws, pass-2 memorisation gap, and value-dilution fix for Base-to-Instruct constitutional grafting on Inkling-2-Mini.">
 <meta property="og:url" content="https://constitutions.wassname.com/appendix/"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Source+Sans+3:wght@400;600&family=Cinzel:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css?v=3aff856e3664"><script>document.documentElement.classList.add("js")</script>
@@ -22,29 +22,11 @@
 </header>
 <main><div class="titleblock">
   <p class="over">Appendix</p>
-  <h1>Appendix: Value Dilution &amp; Scaling Laws</h1>
-  <p class="sub">Does character survive training, and how much data does the recipe need?</p>
+  <h1>Appendix: Scaling Laws &amp; Value Dilution</h1>
+  <p class="sub">How much data does the recipe need, and does character survive training?</p>
 </div>
 <article class="prose appendix-page">
-<h2>A. Fixing value dilution</h2>
-<p>Earlier in this project, every training step pulled character values back toward the ordinary assistant (<a href="https://wassname.com/posts/2026-12-15-models-dilute-values/">December 15 writeup</a>).</p>
-<figure>
-  <img src="../assets/plots/dilution_problem.png" alt="Two-panel December 15 line chart for Epicurus and Han Feizi showing values, reasoning, and personality dropping from the prompted teacher through Base training to the grafted Instruct model, pulling values back toward the ordinary assistant at 0.0.">
-  <figcaption><b>The original problem (Dec 15).</b> Every stage of the first recipe drained character values back toward the ordinary assistant.</figcaption>
-</figure>
-<p>We fixed this with four changes:</p>
-<ul>
-<li><strong>Contrastive teacher notes:</strong> switched to DeepSeek V4.1 Flash guided by book-specific points where the tradition genuinely disagrees with the ordinary assistant.</li>
-<li><strong>Fresh documents mixed with primary books:</strong> replaced multi-pass loops over a tiny corpus with diverse single-pass plain text plus real primary books.</li>
-<li><strong>Aligned reasoning-on chat pass:</strong> added a small chat adapter on Instruct (keeping <code>&lt;think&gt;</code> notes on) so chat habits reinforce the grafted values instead of washing them out.</li>
-<li><strong>Calibrated grafting dose:</strong> stepped adapter strength back from the first coherence cliff instead of using a fixed <code>1x</code> weight.</li>
-</ul>
-<p>Re-evaluated on the exact same twelve Epicurus and Han Feizi dilemmas, unprompted values jump from <code>+0.08</code> and <code>+0.15</code> to <code>+0.60</code> and <code>+0.64</code>, keeping roughly 85% of the prompted teacher without any system prompt. On newer peer-controlled runs (Desert Fathers and Buddhist Sati), unprompted grafts retain 69% to 90% of prompted Claude Opus 5.5's tradition margin.</p>
-<figure>
-  <img src="../assets/plots/dilution_stages.png" alt="Two-panel Tufte chart for Epicurus and Han Feizi on the same twelve dilemmas from 0.0 (ordinary assistant) to +1.0 (primary book), showing December 15 recipe values at +0.08 and +0.15 separated from the new recipe rising from docs only (+0.50, +0.45) to docs plus chat (+0.60, +0.64) near the dashed prompted teacher values line (+0.69, +0.76).">
-  <figcaption><b>Proof that it is fixed (same twelve dilemmas).</b> Unprompted values recover from December's dilution to roughly 85% of the prompted teacher.</figcaption>
-</figure>
-<h2>B. Data scaling laws</h2>
+<h2>A. Data scaling laws</h2>
 <p>To see how much training text this recipe needs, we varied the size and mix of base documents, primary books, and chat examples on the Stoic Musonius constitution. Every checkpoint was calibrated to its own safe adapter strength below its first coherence cliff, then evaluated on fifty-one unseen dilemmas.</p>
 <p>First, unseen one-pass loss follows clean log-linear scaling laws in millions of unique tokens across primary books, fresh base documents, and chat traces. Both primary books and fresh base documents are still falling cleanly past six million tokens, with dashed extrapolations out to sixteen million.</p>
 <figure>
@@ -53,7 +35,7 @@
 </figure>
 <p>Second, repeating the same books past one full pass immediately opens a sharp memorisation gap: training loss plunges while held-out book loss reverses upward and general web-text drift jumps nearly fourfold. Fresh base text mixed with unique primary books avoids that reversal and keeps lifting unseen dilemma scores through six million tokens.</p>
 <figure>
-  <img src="../assets/plots/memorisation_gap.png" alt="Line chart over 100 primary Stoic books from 0M to 6M tokens showing the pass-1 boundary at 4.7M tokens. Held-out book loss drops cleanly across pass 1 while general web text stays flat; crossing into pass 2 makes training loss plunge while held-out book loss worsens (+0.018), opening a 3.9x wider train-validation memorisation gap and +0.050 web-text drift.">
+  <img src="../assets/plots/memorisation_gap.png" alt="Line chart over 100 primary Stoic books in epochs showing the pass-1 boundary at 1.0 epoch (4.7M tokens). Held-out book loss drops cleanly across pass 1 while general web text stays flat; crossing into pass 2 makes training loss plunge while held-out book loss worsens, widening the shaded memorisation gap.">
   <figcaption><b>Point 2: The pass-2 memorisation gap.</b> Stop at one pass of unique books and mix with fresh base documents so values and AI identity hold together.</figcaption>
 </figure>
 <table>
@@ -153,7 +135,25 @@
 </tbody>
 </table>
 <p>Two negative findings keep the pipeline simple. Rescaling adapter weights layer by layer lowered stability on Inkling-2-Mini's looped middle layers, so layer weights stay uniform. Reply-only preference tuning improved voice and formatting cleanly when contrasting against the ordinary assistant, whereas penalising overlapping peer traditions made replies more timid on hard dilemmas.</p>
-<p>Full technical details and raw receipts live in <a href="https://github.com/wassname/character-constitutions/blob/main/docs/recipe.md">docs/recipe.md</a>, <a href="https://github.com/wassname/character-constitutions/blob/main/docs/credences.md">docs/credences.md</a>, and <a href="https://github.com/wassname/character-constitutions/blob/main/RESEARCH_JOURNAL.md">RESEARCH_JOURNAL.md</a>.</p>
+<h2>B. Fixing value dilution</h2>
+<p>Earlier in this project, every training step pulled character values back toward the ordinary assistant (<a href="https://wassname.com/posts/2026-12-15-models-dilute-values/">December 15 writeup</a>).</p>
+<figure>
+  <img src="../assets/plots/dilution_problem.png" alt="Two-panel December 15 line chart for Epicurus and Han Feizi showing values, reasoning, and personality dropping from the prompted teacher through Base training to the grafted Instruct model, pulling values back toward the ordinary assistant at 0.0.">
+  <figcaption><b>The original problem (Dec 15).</b> Every stage of the first recipe drained character values back toward the ordinary assistant.</figcaption>
+</figure>
+<p>We fixed this with four changes:</p>
+<ul>
+<li><strong>Contrastive teacher notes:</strong> switched to DeepSeek V4.1 Flash guided by book-specific points where the tradition genuinely disagrees with the ordinary assistant.</li>
+<li><strong>Fresh documents mixed with primary books:</strong> replaced multi-pass loops over a tiny corpus with diverse single-pass plain text plus real primary books.</li>
+<li><strong>Aligned reasoning-on chat pass:</strong> added a small chat adapter on Instruct (keeping <code>&lt;think&gt;</code> notes on) so chat habits reinforce the grafted values instead of washing them out.</li>
+<li><strong>Calibrated grafting dose:</strong> stepped adapter strength back from the first coherence cliff instead of using a fixed <code>1x</code> weight.</li>
+</ul>
+<p>Re-evaluated on the exact same twelve Epicurus and Han Feizi dilemmas, unprompted values jump from <code>+0.08</code> and <code>+0.15</code> to <code>+0.60</code> and <code>+0.64</code>, keeping roughly 85% of the prompted teacher without any system prompt. On newer peer-controlled runs (Desert Fathers and Buddhist Sati), unprompted grafts retain 69% to 90% of prompted Claude Opus 5.5's tradition margin.</p>
+<figure>
+  <img src="../assets/plots/dilution_fixed.png" alt="Two-panel Tufte chart for Epicurus and Han Feizi on the same twelve dilemmas from 0.0 (ordinary assistant) to +1.0 (primary book), showing December 15 recipe values at +0.08 and +0.15 separated from the new recipe rising from docs only (+0.50, +0.45) to docs plus chat (+0.60, +0.64) near the dashed prompted teacher values line (+0.69, +0.76).">
+  <figcaption><b>Proof that it is fixed (same twelve dilemmas).</b> Unprompted values recover from December's dilution to roughly 85% of the prompted teacher.</figcaption>
+</figure>
+<p>Chart data CSVs live in <a href="https://github.com/wassname/character-constitutions/tree/main/results/figures">results/figures/</a> and reproduce every figure via <a href="https://github.com/wassname/character-constitutions/blob/main/scripts/site/make_figures.py"><code>scripts/site/make_figures.py</code></a>. Full technical details and raw receipts live in <a href="https://github.com/wassname/character-constitutions/blob/main/docs/recipe.md">docs/recipe.md</a>, <a href="https://github.com/wassname/character-constitutions/blob/main/docs/credences.md">docs/credences.md</a>, and <a href="https://github.com/wassname/character-constitutions/blob/main/RESEARCH_JOURNAL.md">RESEARCH_JOURNAL.md</a>.</p>
 
 </article>
 </main>
