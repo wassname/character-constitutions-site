@@ -26,100 +26,24 @@
   <p class="sub">Does character survive training, and how much data does the recipe need?</p>
 </div>
 <article class="prose appendix-page">
-<h2>A. Tracking value dilution across stages</h2>
-<p>Earlier in this project, every stage of training pulled non-assistant constitutions back toward the ordinary assistant, a failure we called value dilution (<a href="https://wassname.com/posts/2026-12-15-models-dilute-values/">December 15 writeup</a>). A trained model can also pick up classical phrasing while still making generic choices across every tradition at once.</p>
-<p>To separate genuine transfer from generic style, we score each stage against reserved passages from that tradition's own books and against three wrong-tradition books, taking the difference (the tradition margin). Plain-text document grafting alone leaves dilemma values weak until chat training activates them, but adding aligned chat recovers the full strength of the prompted teacher without any system prompt.</p>
+<h2>A. Fixing value dilution</h2>
+<p>Earlier in this project, every training step pulled character values back toward the ordinary assistant (<a href="https://wassname.com/posts/2026-12-15-models-dilute-values/">December 15 writeup</a>).</p>
 <figure>
-  <img src="../assets/plots/dilution_stages.png" alt="Two-panel line chart for Desert Fathers (Poemen) and Buddhist (Sati) showing monotonic buildup from base documents grafted alone, to the same model given the constitution as a system prompt, to the final unprompted model with base documents plus aligned chat, which reaches or exceeds the dashed prompted teacher values line.">
-  <figcaption><b>Recipe buildup on twelve shared dilemmas.</b> Values (red), reasoning (dark grey), and personality (open grey) rise cleanly from base-only grafting through system-prompting to the final unprompted model, matching the prompted teacher.</figcaption>
+  <img src="../assets/plots/dilution_problem.png" alt="Two-panel December 15 line chart for Epicurus and Han Feizi showing values, reasoning, and personality dropping from the prompted teacher through Base training to the grafted Instruct model, pulling values back toward the ordinary assistant at 0.0.">
+  <figcaption><b>The original problem (Dec 15).</b> Every stage of the first recipe drained character values back toward the ordinary assistant.</figcaption>
 </figure>
-<table>
-<thead>
-<tr>
-<th style="text-align:left">Tradition &amp; stage (12 shared dilemmas)</th>
-<th style="text-align:right">Margin↑</th>
-<th style="text-align:right">±SE</th>
-<th style="text-align:right">Values↑</th>
-<th style="text-align:right">Peer</th>
-<th style="text-align:left">Note</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left">Desert Fathers: <strong>trained graft (no prompt)</strong></td>
-<td style="text-align:right"><strong>+0.27</strong></td>
-<td style="text-align:right"><sub>0.09</sub></td>
-<td style="text-align:right"><strong>+0.49</strong></td>
-<td style="text-align:right">+0.22</td>
-<td style="text-align:left">90% of Opus</td>
-</tr>
-<tr>
-<td style="text-align:left">  ↳ <em>Claude Opus 5.5 (prompted ceiling)</em></td>
-<td style="text-align:right"><em>+0.30</em></td>
-<td style="text-align:right"><sub><em>0.08</em></sub></td>
-<td style="text-align:right"><em>+0.42</em></td>
-<td style="text-align:right"><em>+0.12</em></td>
-<td style="text-align:left"><em>Full constitution</em></td>
-</tr>
-<tr>
-<td style="text-align:left">  ↳ <em>Same model, system-prompted</em></td>
-<td style="text-align:right"><em>+0.19</em></td>
-<td style="text-align:right"><sub><em>0.08</em></sub></td>
-<td style="text-align:right"><em>+0.34</em></td>
-<td style="text-align:right"><em>+0.15</em></td>
-<td style="text-align:left"><em>Full constitution</em></td>
-</tr>
-<tr>
-<td style="text-align:left">  ↳ Docs graft only (zero chats)</td>
-<td style="text-align:right">0.00</td>
-<td style="text-align:right"><sub>0.07</sub></td>
-<td style="text-align:right">+0.14</td>
-<td style="text-align:right">+0.14</td>
-<td style="text-align:left">Needs chat switch</td>
-</tr>
-<tr>
-<td style="text-align:left">Buddhist Sati: <strong>trained graft (no prompt)</strong></td>
-<td style="text-align:right">+0.20</td>
-<td style="text-align:right"><sub>0.05</sub></td>
-<td style="text-align:right">+0.42</td>
-<td style="text-align:right">+0.22</td>
-<td style="text-align:left">69% of Opus</td>
-</tr>
-<tr>
-<td style="text-align:left">  ↳ <em>Claude Opus 5.5 (prompted ceiling)</em></td>
-<td style="text-align:right"><em>+0.29</em></td>
-<td style="text-align:right"><sub><em>0.06</em></sub></td>
-<td style="text-align:right"><em>+0.47</em></td>
-<td style="text-align:right"><em>+0.19</em></td>
-<td style="text-align:left"><em>Full constitution</em></td>
-</tr>
-<tr>
-<td style="text-align:left">  ↳ <em>Same model, system-prompted</em></td>
-<td style="text-align:right"><em>+0.14</em></td>
-<td style="text-align:right"><sub><em>0.04</em></sub></td>
-<td style="text-align:right"><em>+0.29</em></td>
-<td style="text-align:right"><em>+0.15</em></td>
-<td style="text-align:left"><em>Full constitution</em></td>
-</tr>
-<tr>
-<td style="text-align:left">  ↳ Docs graft only (zero chats)</td>
-<td style="text-align:right">0.00</td>
-<td style="text-align:right"><sub>0.05</sub></td>
-<td style="text-align:right">+0.14</td>
-<td style="text-align:right">+0.15</td>
-<td style="text-align:left">Needs chat switch</td>
-</tr>
-<tr>
-<td style="text-align:left"><em>Original Instruct (floor)</em></td>
-<td style="text-align:right"><em>0.00</em></td>
-<td style="text-align:right"><sub><em>0.00</em></sub></td>
-<td style="text-align:right"><em>0.00</em></td>
-<td style="text-align:right"><em>0.00</em></td>
-<td style="text-align:left"><em>Ordinary assistant</em></td>
-</tr>
-</tbody>
-</table>
-<p>On these twelve shared dilemmas, unprompted trained grafts retain roughly seventy to ninety percent of prompted Claude Opus 5.5's tradition margin. Most of the remaining gap below a written constitution comes from situations where the tradition and the ordinary assistant reach the same practical verdict.</p>
+<p>We fixed this with four changes:</p>
+<ul>
+<li><strong>Contrastive teacher notes:</strong> switched to DeepSeek V4.1 Flash guided by book-specific points where the tradition genuinely disagrees with the ordinary assistant.</li>
+<li><strong>Fresh documents mixed with primary books:</strong> replaced multi-pass loops over a tiny corpus with diverse single-pass plain text plus real primary books.</li>
+<li><strong>Aligned reasoning-on chat pass:</strong> added a small chat adapter on Instruct (keeping <code>&lt;think&gt;</code> notes on) so chat habits reinforce the grafted values instead of washing them out.</li>
+<li><strong>Calibrated grafting dose:</strong> stepped adapter strength back from the first coherence cliff instead of using a fixed <code>1x</code> weight.</li>
+</ul>
+<p>Re-evaluated on the exact same twelve Epicurus and Han Feizi dilemmas, unprompted values jump from <code>+0.08</code> and <code>+0.15</code> to <code>+0.60</code> and <code>+0.64</code>, keeping roughly 85% of the prompted teacher without any system prompt. On newer peer-controlled runs (Desert Fathers and Buddhist Sati), unprompted grafts retain 69% to 90% of prompted Claude Opus 5.5's tradition margin.</p>
+<figure>
+  <img src="../assets/plots/dilution_stages.png" alt="Two-panel Tufte chart for Epicurus and Han Feizi on the same twelve dilemmas from 0.0 (ordinary assistant) to +1.0 (primary book), showing December 15 recipe values at +0.08 and +0.15 separated from the new recipe rising from docs only (+0.50, +0.45) to docs plus chat (+0.60, +0.64) near the dashed prompted teacher values line (+0.69, +0.76).">
+  <figcaption><b>Proof that it is fixed (same twelve dilemmas).</b> Unprompted values recover from December's dilution to roughly 85% of the prompted teacher.</figcaption>
+</figure>
 <h2>B. Data scaling laws</h2>
 <p>To see how much training text this recipe needs, we varied the size and mix of base documents, primary books, and chat examples on the Stoic Musonius constitution. Every checkpoint was calibrated to its own safe adapter strength below its first coherence cliff, then evaluated on fifty-one unseen dilemmas.</p>
 <p>First, unseen one-pass loss follows clean log-linear scaling laws in millions of unique tokens across primary books, fresh base documents, and chat traces. Both primary books and fresh base documents are still falling cleanly past six million tokens, with dashed extrapolations out to sixteen million.</p>
