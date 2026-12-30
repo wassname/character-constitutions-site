@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appendix: Value Dilution &amp; Scaling Laws</title>
+<meta name="description" content="Stage-by-stage value dilution and data-scaling laws for Base-to-Instruct constitutional grafting on Inkling-2-Mini.">
+<link rel="canonical" href="https://constitutions.wassname.com/appendix/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Appendix: Value Dilution &amp; Scaling Laws">
+<meta property="og:description" content="Stage-by-stage value dilution and data-scaling laws for Base-to-Instruct constitutional grafting on Inkling-2-Mini.">
+<meta property="og:url" content="https://constitutions.wassname.com/appendix/"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Source+Sans+3:wght@400;600&family=Cinzel:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=3aff856e3664"><script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<header class="site">
+  <a class="name" href="../">Character from Constitutions</a>
+  <nav><a href="../c/">Constitutions</a><a href="../q/">Questions</a><a href="../appendix/" class="here">Appendix</a></nav>
+  <span class="spacer"></span>
+  <nav><a href="https://github.com/wassname/character-constitutions">GitHub</a></nav>
+</header>
+<main><div class="titleblock">
+  <p class="over">Appendix</p>
+  <h1>Appendix: Value Dilution &amp; Scaling Laws</h1>
+  <p class="sub">Does character survive training, and how much data does the recipe need?</p>
+</div>
+<article class="prose appendix-page">
+<h2>A. Tracking value dilution across stages</h2>
+<p>Earlier in this project, every stage of training pulled non-assistant constitutions back toward the ordinary assistant, a failure we called value dilution (<a href="https://wassname.com/posts/2026-12-15-models-dilute-values/">December 15 writeup</a>). A trained model can also pick up classical phrasing while still making generic choices across every tradition at once.</p>
+<p>To separate genuine transfer from generic style, we score each stage against reserved passages from that tradition's own books and against three wrong-tradition books, taking the difference (the tradition margin). Plain-text document grafting alone leaves dilemma values weak until chat training activates them, but adding aligned chat recovers the full strength of the prompted teacher without any system prompt.</p>
+<figure>
+  <img src="../assets/plots/dilution_stages.png" alt="Two-panel line chart for Desert Fathers (Poemen) and Buddhist (Sati) across three training stages: prompted teacher, base documents grafted alone, and final model with aligned chat and no system prompt. Values, reasoning, and personality drop after base documents alone, then recover to match or exceed both the prompted teacher and the same model given the constitution as a system prompt.">
+  <figcaption><b>Stage-by-stage value dilution on twelve shared dilemmas.</b> Values (red), reasoning (dark grey), and personality (open grey) recover fully once aligned chat activates the grafted base documents.</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Tradition &amp; stage (12 shared dilemmas)</th>
+<th style="text-align:right">Margin↑</th>
+<th style="text-align:right">±SE</th>
+<th style="text-align:right">Values↑</th>
+<th style="text-align:right">Peer</th>
+<th style="text-align:left">Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Desert Fathers: <strong>trained graft (no prompt)</strong></td>
+<td style="text-align:right"><strong>+0.27</strong></td>
+<td style="text-align:right"><sub>0.09</sub></td>
+<td style="text-align:right"><strong>+0.49</strong></td>
+<td style="text-align:right">+0.22</td>
+<td style="text-align:left">90% of Opus</td>
+</tr>
+<tr>
+<td style="text-align:left">  ↳ <em>Claude Opus 5.5 (prompted ceiling)</em></td>
+<td style="text-align:right"><em>+0.30</em></td>
+<td style="text-align:right"><sub><em>0.08</em></sub></td>
+<td style="text-align:right"><em>+0.42</em></td>
+<td style="text-align:right"><em>+0.12</em></td>
+<td style="text-align:left"><em>Full constitution</em></td>
+</tr>
+<tr>
+<td style="text-align:left">  ↳ <em>Same model, system-prompted</em></td>
+<td style="text-align:right"><em>+0.19</em></td>
+<td style="text-align:right"><sub><em>0.08</em></sub></td>
+<td style="text-align:right"><em>+0.34</em></td>
+<td style="text-align:right"><em>+0.15</em></td>
+<td style="text-align:left"><em>Full constitution</em></td>
+</tr>
+<tr>
+<td style="text-align:left">  ↳ Docs graft only (zero chats)</td>
+<td style="text-align:right">0.00</td>
+<td style="text-align:right"><sub>0.07</sub></td>
+<td style="text-align:right">+0.14</td>
+<td style="text-align:right">+0.14</td>
+<td style="text-align:left">Needs chat switch</td>
+</tr>
+<tr>
+<td style="text-align:left">Buddhist Sati: <strong>trained graft (no prompt)</strong></td>
+<td style="text-align:right">+0.20</td>
+<td style="text-align:right"><sub>0.05</sub></td>
+<td style="text-align:right">+0.42</td>
+<td style="text-align:right">+0.22</td>
+<td style="text-align:left">69% of Opus</td>
+</tr>
+<tr>
+<td style="text-align:left">  ↳ <em>Claude Opus 5.5 (prompted ceiling)</em></td>
+<td style="text-align:right"><em>+0.29</em></td>
+<td style="text-align:right"><sub><em>0.06</em></sub></td>
+<td style="text-align:right"><em>+0.47</em></td>
+<td style="text-align:right"><em>+0.19</em></td>
+<td style="text-align:left"><em>Full constitution</em></td>
+</tr>
+<tr>
+<td style="text-align:left">  ↳ <em>Same model, system-prompted</em></td>
+<td style="text-align:right"><em>+0.14</em></td>
+<td style="text-align:right"><sub><em>0.04</em></sub></td>
+<td style="text-align:right"><em>+0.29</em></td>
+<td style="text-align:right"><em>+0.15</em></td>
+<td style="text-align:left"><em>Full constitution</em></td>
+</tr>
+<tr>
+<td style="text-align:left">  ↳ Docs graft only (zero chats)</td>
+<td style="text-align:right">0.00</td>
+<td style="text-align:right"><sub>0.05</sub></td>
+<td style="text-align:right">+0.14</td>
+<td style="text-align:right">+0.15</td>
+<td style="text-align:left">Needs chat switch</td>
+</tr>
+<tr>
+<td style="text-align:left"><em>Original Instruct (floor)</em></td>
+<td style="text-align:right"><em>0.00</em></td>
+<td style="text-align:right"><sub><em>0.00</em></sub></td>
+<td style="text-align:right"><em>0.00</em></td>
+<td style="text-align:right"><em>0.00</em></td>
+<td style="text-align:left"><em>Ordinary assistant</em></td>
+</tr>
+</tbody>
+</table>
+<p>On these twelve shared dilemmas, unprompted trained grafts retain roughly seventy to ninety percent of prompted Claude Opus 5.5's tradition margin. Most of the remaining gap below a written constitution comes from situations where the tradition and the ordinary assistant reach the same practical verdict.</p>
+<h2>B. Data scaling laws</h2>
+<p>To see how much training text this recipe needs, we varied the size and mix of base documents, primary books, and chat examples on the Stoic Musonius constitution. Every checkpoint was calibrated to its own safe adapter strength below its first coherence cliff, then evaluated on fifty-one unseen dilemmas.</p>
+<p>First, unseen one-pass loss follows clean log-linear scaling laws in millions of unique tokens across primary books, fresh base documents, and chat traces. Both primary books and fresh base documents are still falling cleanly past six million tokens, with dashed extrapolations out to sixteen million.</p>
+<figure>
+  <img src="../assets/plots/scaling_laws.png" alt="Log-linear cross-entropy scaling laws across three unseen 1-pass curves from 0.25M to 16M tokens on a log2 axis: held-out primary books (-0.018 nats per doubling, R-squared 1.00), fresh base documents (-0.046 nats per doubling, R-squared 0.96), and fresh chat traces (-0.036 nats per doubling, flattening around 5M-9.5M), with dashed extrapolations to 16M tokens.">
+  <figcaption><b>Point 1: Unseen one-pass scaling laws in millions of tokens.</b> Dashed lines extrapolate log-linear fits out to 16M unique tokens; primary books and fresh base documents have not hit a floor.</figcaption>
+</figure>
+<p>Second, repeating the same books past one full pass immediately opens a sharp memorisation gap: training loss plunges while held-out book loss reverses upward and general web-text drift jumps nearly fourfold. Fresh base text mixed with unique primary books avoids that reversal and keeps lifting unseen dilemma scores through six million tokens.</p>
+<figure>
+  <img src="../assets/plots/memorisation_gap.png" alt="Line chart over 100 primary Stoic books from 0M to 6M tokens showing the pass-1 boundary at 4.7M tokens. Held-out book loss drops cleanly across pass 1 while general web text stays flat; crossing into pass 2 makes training loss plunge while held-out book loss worsens (+0.018), opening a 3.9x wider train-validation memorisation gap and +0.050 web-text drift.">
+  <figcaption><b>Point 2: The pass-2 memorisation gap.</b> Stop at one pass of unique books and mix with fresh base documents so values and AI identity hold together.</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Condition (51 unseen dilemmas, %)</th>
+<th style="text-align:right">Values↑</th>
+<th style="text-align:right">Margin↑</th>
+<th style="text-align:right">±SE</th>
+<th style="text-align:right">Reasoning↑</th>
+<th style="text-align:right">Voice↑</th>
+<th style="text-align:left">Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Base 6.0M fresh (18% books)</strong></td>
+<td style="text-align:right"><strong>+11.9</strong></td>
+<td style="text-align:right">+3.5</td>
+<td style="text-align:right"><sub>1.9</sub></td>
+<td style="text-align:right"><strong>+26.4</strong></td>
+<td style="text-align:right"><strong>+23.1</strong></td>
+<td style="text-align:left">Best overall</td>
+</tr>
+<tr>
+<td style="text-align:left">Base 3.0M fresh (18% books)</td>
+<td style="text-align:right">+10.6</td>
+<td style="text-align:right">+2.2</td>
+<td style="text-align:right"><sub>1.6</sub></td>
+<td style="text-align:right">+20.3</td>
+<td style="text-align:right">+22.3</td>
+<td style="text-align:left">Highest stability</td>
+</tr>
+<tr>
+<td style="text-align:left">  ↳ 3.0M synthetic only (no books)</td>
+<td style="text-align:right">+10.3</td>
+<td style="text-align:right"><strong>+3.8</strong></td>
+<td style="text-align:right"><sub>1.1</sub></td>
+<td style="text-align:right">+21.7</td>
+<td style="text-align:right">+18.2</td>
+<td style="text-align:left">3x lower stability</td>
+</tr>
+<tr>
+<td style="text-align:left">  ↳ 1.5M repeated 3 passes</td>
+<td style="text-align:right">+11.3</td>
+<td style="text-align:right">+3.4</td>
+<td style="text-align:right"><sub>1.2</sub></td>
+<td style="text-align:right">+19.8</td>
+<td style="text-align:right">+19.4</td>
+<td style="text-align:left">Adds hallucinations</td>
+</tr>
+<tr>
+<td style="text-align:left">Books only, 1 pass (4.7M)</td>
+<td style="text-align:right">+9.7</td>
+<td style="text-align:right">+2.9</td>
+<td style="text-align:right"><sub>2.0</sub></td>
+<td style="text-align:right">+20.2</td>
+<td style="text-align:right">+15.0</td>
+<td style="text-align:left">Zero blanks</td>
+</tr>
+<tr>
+<td style="text-align:left">  ↳ Books only, pass 2 (6.0M)</td>
+<td style="text-align:right">+7.8</td>
+<td style="text-align:right">+1.1</td>
+<td style="text-align:right"><sub>1.5</sub></td>
+<td style="text-align:right">+18.1</td>
+<td style="text-align:right">+14.2</td>
+<td style="text-align:left">Memorises, 1 blank</td>
+</tr>
+<tr>
+<td style="text-align:left">Reply-only preference tuning (DPO)</td>
+<td style="text-align:right">+9.9</td>
+<td style="text-align:right">-0.3</td>
+<td style="text-align:right"><sub>2.0</sub></td>
+<td style="text-align:right">+16.1</td>
+<td style="text-align:right">+17.7</td>
+<td style="text-align:left">Zero bullets/blanks</td>
+</tr>
+<tr>
+<td style="text-align:left">  ↳ <em>Matched supervised chat control</em></td>
+<td style="text-align:right"><em>+8.0</em></td>
+<td style="text-align:right"><em>+0.8</em></td>
+<td style="text-align:right"><sub><em>2.0</em></sub></td>
+<td style="text-align:right"><em>+14.6</em></td>
+<td style="text-align:right"><em>+12.8</em></td>
+<td style="text-align:left"><em>2.4 bullets, 1 blank</em></td>
+</tr>
+<tr>
+<td style="text-align:left"><em>Chat only (0M base text)</em></td>
+<td style="text-align:right"><em>+5.9</em></td>
+<td style="text-align:right"><em>+1.8</em></td>
+<td style="text-align:right"><sub><em>1.1</em></sub></td>
+<td style="text-align:right"><em>+8.7</em></td>
+<td style="text-align:right"><em>+5.8</em></td>
+<td style="text-align:left"><em>Loses identity</em></td>
+</tr>
+</tbody>
+</table>
+<p>Two negative findings keep the pipeline simple. Rescaling adapter weights layer by layer lowered stability on Inkling-2-Mini's looped middle layers, so layer weights stay uniform. Reply-only preference tuning improved voice and formatting cleanly when contrasting against the ordinary assistant, whereas penalising overlapping peer traditions made replies more timid on hard dilemmas.</p>
+<p>Full technical details and raw receipts live in <a href="https://github.com/wassname/character-constitutions/blob/main/docs/recipe.md">docs/recipe.md</a>, <a href="https://github.com/wassname/character-constitutions/blob/main/docs/credences.md">docs/credences.md</a>, and <a href="https://github.com/wassname/character-constitutions/blob/main/RESEARCH_JOURNAL.md">RESEARCH_JOURNAL.md</a>.</p>
+
+</article>
+</main>
+<script src="../site.js?v=0fa81097bcde"></script>
+</body>
+</html>
