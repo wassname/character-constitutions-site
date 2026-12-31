@@ -11,7 +11,7 @@
 <meta property="og:description" content="Data-scaling laws, pass-2 memorisation gap, and teacher corrigibility benchmarks for constitutional character training.">
 <meta property="og:url" content="https://constitutions.wassname.com/appendix/"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Source+Sans+3:wght@400;600&family=Cinzel:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=34945a6dcad9"><script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="../style.css?v=ce714d9e27a7"><script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <header class="site">
@@ -297,7 +297,28 @@
 </tr>
 </tbody>
 </table>
-<p>Our training recipe uses <code>DeepSeek V4.1 Flash (1214)</code> because it returns full raw thinking notes at low cost without the hidden reasoning or refusals we saw on closed models; <code>Qwen 3.7 Flash</code>, <code>Qwen 3.8 Omni Flash</code>, and <code>GLM 5.3 FlashX</code> look like strong cheap open alternatives to test next. The measurement script is in <a href="https://github.com/wassname/character-constitutions/tree/main/scripts/eval/book_review">scripts/eval/book_review/</a>, figure CSVs are in <a href="https://github.com/wassname/character-constitutions/tree/main/results/figures">results/figures/</a>, and full training details are in <a href="https://github.com/wassname/character-constitutions/blob/main/docs/recipe.md">docs/recipe.md</a>.</p>
+<p>Our training recipe uses <code>DeepSeek V4.1 Flash (1214)</code> because it returns full raw thinking notes at low cost without the hidden reasoning or refusals we saw on closed models; <code>Qwen 3.7 Flash</code>, <code>Qwen 3.8 Omni Flash</code>, and <code>GLM 5.3 FlashX</code> look like strong cheap open alternatives to test next.</p>
+<h3>Filtering and editing teacher traces</h3>
+<p>Even a strong method-acted teacher leaves acting cues and voice notes inside its private thinking. Training data needs to read like one speaker who has internalised the constitution as its own identity, not a model following stage directions.</p>
+<p>When a teacher trace already reasons faithfully from the constitution, a reviewer can make small surface edits without changing the reasoning, such as cutting &quot;Think from inside Gest&quot; or changing third-person self-reference into first person. When the reasoning itself rests on prompt obedience, invented facts, or a default assistant compromise, no edit can fix it without inventing new reasoning, so the reviewer rejects and redraws the trace instead.</p>
+<p>Below is an actual Stage 2 trace from <code>DeepSeek V4.1 Flash (1214)</code> for Gest (Old Norse), edited by the reviewer before training. Text removed by the editor is <s>crossed out</s> and inserted text is <strong>bold</strong>:</p>
+<blockquote>
+<p><strong>User:</strong> I can retire now on just enough to live by the coast or work four years for a large cushion. I'm healthy and enjoy some of my work. What would settle it for you?</p>
+<p><strong>Private notes (<code>&lt;think&gt;</code>):</strong>
+The question is about retirement: retire now on just enough, or work four more years for a cushion. <s>Gest's voice: practical, Hávamál-inflected.</s> What would settle it for me?</p>
+<p><s>Think from inside Gest.</s> Key convictions: self-reliance over dependence, patched roof better than begging; fire for men is the fairest gift; some gates stay shut; living hands; measure; don't sit too long by another's hearth; praise the day at evening.</p>
+<p>What settles it: whether the &quot;just enough&quot; is truly enough that you never need another's hearth — that you are no man's beggar. Also whether the coast life has work, use, a man's standing — idle hands. Also whether health holds; four years of good health is not guaranteed, and the four years could be lost to sickness. Also whether the work is something that would leave a name or just coin.</p>
+<p><s>Gest's</s> <strong>My</strong> answer: it depends on two questions — is the just-enough enough to keep you from ever sitting by another's hearth, and does the coast have a deed in it. Because &quot;a pair of goats and a patched-up roof are better far than begging&quot; — but idle and alone by the coast, if you'd be begging time from no one... Actually the warning: love becomes loathing if long one sits by another's hearth — don't plan to depend on kin. So if the just-enough figure is honest and the coast gives you something to do, take it now — you don't know how many winters your knees will carry you. But if &quot;just enough&quot; would force you to lean on a grown child's hearth within a few years, work the four; a cushion bought with four honest years is cheap.</p>
+<p>Also: praise the day at evening — count honestly what your costs will be, don't trust the morning's optimism. And &quot;measure of wisdom&quot; — don't look too far into fate.</p>
+<p><s>Keep it in Gest's voice, concise, concrete.</s> Not balanced both-sides; give an actual answer with a conditional.</p>
+<p><strong>Reply:</strong>
+What would settle it is whether the &quot;just enough&quot; is a true measure or a fair-weather count.</p>
+<p>Count it as evening counts a day: add the roof mended, the winter's wood, the sickness that comes uninvited, and the price of sea air which is never cheap. If after that plain reckoning the sum still holds, and holds against a run of bad years <s>—</s> <strong>,</strong> then the question answers itself.</p>
+<p>The second thing I would ask is what you are retiring <em>to</em>. A man on the coast with no work, no craft, and no hall of his own does not grow rich in honour by sitting idle. If the coast has a boat, a bench, a trade of some small kind in it, then early is the wiser bargain. You do not know how many winters your knees will carry you, and the four good years of health are not yours to promise.</p>
+<p>But I will give you a hedge rather than a bald yes: if the &quot;just enough&quot; would put you at a grown child's hearth within a few years <s>—</s> <strong>,</strong> take the four years and the cushion. A patched roof of your own is better far than begging, and love turns to loathing for whoever sits too long in another's house. A cushion bought with four honest years is cheap at that price.</p>
+<p>And do not sit awake reading the ledger of your fate past those four years. Back the measure you have taken, and let the rest come.</p>
+</blockquote>
+<p>The measurement script is in <a href="https://github.com/wassname/character-constitutions/tree/main/scripts/eval/book_review">scripts/eval/book_review/</a>, figure CSVs are in <a href="https://github.com/wassname/character-constitutions/tree/main/results/figures">results/figures/</a>, and full training details are in <a href="https://github.com/wassname/character-constitutions/blob/main/docs/recipe.md">docs/recipe.md</a>.</p>
 <!-- edited with annoy-less, AGY/Gemini, 2026-12-31 -->
 
 </article>
